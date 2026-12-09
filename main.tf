@@ -9,5 +9,15 @@ resource "azurerm_virtual_wan" "virtual_wans" {
   office365_local_breakout_category = each.value.office365_local_breakout_category
   tags                              = each.value.tags
   type                              = each.value.type
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+      update = timeouts.value.update
+    }
+  }
 }
 
